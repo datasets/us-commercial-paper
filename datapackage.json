@@ -1,7 +1,7 @@
 {
   "name": "us-commercial-paper",
   "title": "US Commercial Paper Rates and Amounts",
-  "description": "US companies and banks owe $1.5 trillion in commercial paper, loans of a few days to nine months. In November 2026 it was the most since April 2009. Daily rates by borrower since 1997 and weekly amounts since 2001.",
+  "description": "Commercial paper is how large firms and banks borrow for a day to nine months. Borrowers in the US market owe $1.5 trillion, a third less than in July 2007. What they pay each working day since 1997, and what they owe each week since 2001.",
   "keywords": [
     "commercial paper",
     "commercial paper rates",
@@ -85,7 +85,12 @@
           {
             "name": "other",
             "type": "number",
-            "description": "Owed by others, billion US dollars, adjusted for the season. Close to zero."
+            "description": "Owed by borrowers whose industry is not known, billion US dollars, adjusted for the season. Close to zero."
+          },
+          {
+            "name": "total_not_adjusted",
+            "type": "number",
+            "description": "All commercial paper owed, billion US dollars, without the seasonal adjustment."
           }
         ]
       }
@@ -109,7 +114,7 @@
           {
             "name": "strong_company_1_day",
             "type": "number",
-            "description": "Rate paid by companies with a top credit rating (AA) to borrow overnight, % a year. Blank when too few deals were made."
+            "description": "Rate paid by companies with a top credit rating (AA) to borrow overnight, % a year. Blank when too few deals were made. From January 1998."
           },
           {
             "name": "strong_company_7_day",
@@ -134,12 +139,12 @@
           {
             "name": "weaker_company_1_day",
             "type": "number",
-            "description": "Rate paid by companies with a lower rating (A2/P2) to borrow overnight, % a year. Blank when too few deals were made."
+            "description": "Rate paid by companies with a lower rating (A2/P2) to borrow overnight, % a year. Blank when too few deals were made. From January 1998."
           },
           {
             "name": "weaker_company_7_day",
             "type": "number",
-            "description": "Rate paid by companies with a lower rating (A2/P2) to borrow for 7 days, % a year. Blank when too few deals were made."
+            "description": "Rate paid by companies with a lower rating (A2/P2) to borrow for 7 days, % a year. Blank when too few deals were made. From January 1998."
           },
           {
             "name": "weaker_company_30_day",
@@ -149,17 +154,17 @@
           {
             "name": "weaker_company_60_day",
             "type": "number",
-            "description": "Rate paid by companies with a lower rating (A2/P2) to borrow for 60 days, % a year. Blank when too few deals were made."
+            "description": "Rate paid by companies with a lower rating (A2/P2) to borrow for 60 days, % a year. Blank when too few deals were made. From January 1998."
           },
           {
             "name": "weaker_company_90_day",
             "type": "number",
-            "description": "Rate paid by companies with a lower rating (A2/P2) to borrow for 90 days, % a year. Blank when too few deals were made."
+            "description": "Rate paid by companies with a lower rating (A2/P2) to borrow for 90 days, % a year. Blank when too few deals were made. From January 1998."
           },
           {
             "name": "strong_bank_1_day",
             "type": "number",
-            "description": "Rate paid by banks and other financial firms with a top rating (AA) to borrow overnight, % a year. Blank when too few deals were made."
+            "description": "Rate paid by banks and other financial firms with a top rating (AA) to borrow overnight, % a year. Blank when too few deals were made. From January 1998."
           },
           {
             "name": "strong_bank_7_day",
@@ -218,8 +223,8 @@
   "views": [
     {
       "name": "amount",
-      "title": "US commercial paper reached $1.5 trillion in November 2026, the most since April 2009",
-      "description": "Commercial paper owed by companies, banks and other borrowers, trillion dollars, by week, January 2001 to 16 December 2026. Adjusted for the season, not for inflation.",
+      "title": "The market for commercial paper is still a third smaller than in July 2007",
+      "description": "Commercial paper owed by borrowers in the US market, trillion dollars, by week, January 2001 to 16 December 2026. Adjusted for the season, not for inflation.",
       "resources": [
         "amounts"
       ],
@@ -465,8 +470,8 @@
     },
     {
       "name": "crisis-cost",
-      "title": "When credit froze in 2008, weaker companies paid 6 points more than strong ones to borrow for a month",
-      "description": "Extra interest that companies rated A2/P2 paid over those rated AA on 30-day commercial paper, percentage points, January 2005 to 22 December 2026.",
+      "title": "When credit froze in late 2008, weaker companies paid up to 6 points more than strong ones to borrow for a month",
+      "description": "Extra interest that companies rated A2/P2 paid over those rated AA on 30-day commercial paper, percentage points, January 2005 to 22 December 2026. The one dip below zero, on 3 May 2021, comes from a single odd rate.",
       "resources": [
         "rates"
       ],

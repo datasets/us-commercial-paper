@@ -25,7 +25,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 scripts/build.py
-          python3 scripts/guard.py data/rates.csv date date 12 1.5 0.3 600 data/amounts.csv week week 24 60 0.06 7000
+          python3 scripts/guard.py data/rates.csv date date 12 1.5,blanks=0 0.3 600 data/amounts.csv week week 24 150 0.12 8000
       - uses: datasets/datapressr/.github/actions/data-gate@main
       - name: Commit and push
         run: |

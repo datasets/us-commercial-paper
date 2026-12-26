@@ -11,23 +11,23 @@ factcheck: independent agent, 27 December 2026
 
 Page: https://datahub.io/core/us-commercial-paper
 
-Hook: The market that froze in 2008 is back to its size of April 2009.
+Hook: One line that shows two credit crises.
 
-One line: What US companies and banks pay to borrow for a few days, and how much they owe, since 1997.
+One line: What large firms and banks in the US market pay to borrow for one to 90 days since 1997, and what they owe since 2001.
 
 Post (own channels):
-- US companies and banks owed $1.5 trillion in commercial paper in November 2026, the most since April 2009. In December 2008 weaker companies paid 6 points more than strong ones to borrow for a month. Daily rates since 1997: https://datahub.io/core/us-commercial-paper
+- When credit froze in late 2008, US companies with weaker ratings paid up to 6 points more than strong ones to borrow for a month. In December 2026: 0.3 points. Commercial paper rates for every working day since 1997: https://datahub.io/core/us-commercial-paper
 
 Credit: Source: Federal Reserve Board.
 
-Never: say a crisis is coming; give investment advice; name a firm as at risk.
+Never: say a crisis is coming; say all the borrowers are American; give investment advice; name a firm as at risk.
 
 Companion story angle: How do you see a credit crunch before the news does?
 
 ## bluesky
 
 ```
-US companies and banks owed $1.5 trillion in commercial paper in November 2026, the most since April 2009. In December 2008 weaker companies paid 6 points more than strong ones to borrow for a month. Daily rates since 1997: {link}
+When credit froze in late 2008, US companies with weaker ratings paid up to 6 points more than strong ones to borrow for a month. In December 2026: 0.3 points. Commercial paper rates for every working day since 1997: {link}
 ```
 
 approve:
