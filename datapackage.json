@@ -222,6 +222,204 @@
   ],
   "views": [
     {
+      "name": "crisis-cost",
+      "title": "When credit froze in late 2008, weaker companies paid up to 6 points more than strong ones to borrow for a month",
+      "description": "Extra interest that companies rated A2/P2 paid over those rated AA on 30-day commercial paper, percentage points, January 2005 to 22 December 2026. The one dip below zero, on 3 May 2021, comes from a single odd rate.",
+      "resources": [
+        "rates"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 330,
+        "transform": [
+          {
+            "calculate": "isDate(datum.date) ? datum.date : toDate(datum.date + 'T00:00:00Z')",
+            "as": "d"
+          },
+          {
+            "calculate": "utcFormat(datum.d, '%Y-%m-%d')",
+            "as": "day"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "day",
+                "as": "last"
+              }
+            ]
+          },
+          {
+            "filter": "datum.day >= '2005-01-01'"
+          }
+        ],
+        "layer": [
+          {
+            "transform": [
+              {
+                "filter": "isValid(datum.extra_cost_weaker_company_30_day) && datum.extra_cost_weaker_company_30_day !== ''"
+              },
+              {
+                "calculate": "toNumber(datum.extra_cost_weaker_company_30_day)*(1)",
+                "as": "v"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 1.6,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Percentage points",
+                  "tickCount": 6,
+                  "format": "d"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "d",
+                  "type": "temporal",
+                  "title": "Day",
+                  "format": "%-d %B %Y"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Extra cost for weaker companies, percentage points",
+                  "format": ".2f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == '2008-12-30'"
+              },
+              {
+                "calculate": "toNumber(datum.extra_cost_weaker_company_30_day)*(1)",
+                "as": "v"
+              },
+              {
+                "calculate": "'December 2008: 6.2'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "left",
+              "dx": 10,
+              "dy": 4
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Percentage points",
+                  "tickCount": 6,
+                  "format": "d"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == '2020-03-16'"
+              },
+              {
+                "calculate": "toNumber(datum.extra_cost_weaker_company_30_day)*(1)",
+                "as": "v"
+              },
+              {
+                "calculate": "'March 2020: 2.3'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "center",
+              "dx": 0,
+              "dy": -12
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Percentage points",
+                  "tickCount": 6,
+                  "format": "d"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
       "name": "amount",
       "title": "The market for commercial paper is still a third smaller than in July 2007",
       "description": "Commercial paper owed by borrowers in the US market, trillion dollars, by week, January 2001 to 16 December 2026. Adjusted for the season, not for inflation.",
@@ -453,204 +651,6 @@
                   "title": "Trillion dollars",
                   "tickCount": 5,
                   "format": "$.1f"
-                },
-                "scale": {
-                  "zero": true,
-                  "nice": true
-                }
-              },
-              "text": {
-                "field": "lab",
-                "type": "nominal"
-              }
-            }
-          }
-        ]
-      }
-    },
-    {
-      "name": "crisis-cost",
-      "title": "When credit froze in late 2008, weaker companies paid up to 6 points more than strong ones to borrow for a month",
-      "description": "Extra interest that companies rated A2/P2 paid over those rated AA on 30-day commercial paper, percentage points, January 2005 to 22 December 2026. The one dip below zero, on 3 May 2021, comes from a single odd rate.",
-      "resources": [
-        "rates"
-      ],
-      "specType": "vega-lite",
-      "spec": {
-        "width": "container",
-        "height": 330,
-        "transform": [
-          {
-            "calculate": "isDate(datum.date) ? datum.date : toDate(datum.date + 'T00:00:00Z')",
-            "as": "d"
-          },
-          {
-            "calculate": "utcFormat(datum.d, '%Y-%m-%d')",
-            "as": "day"
-          },
-          {
-            "joinaggregate": [
-              {
-                "op": "max",
-                "field": "day",
-                "as": "last"
-              }
-            ]
-          },
-          {
-            "filter": "datum.day >= '2005-01-01'"
-          }
-        ],
-        "layer": [
-          {
-            "transform": [
-              {
-                "filter": "isValid(datum.extra_cost_weaker_company_30_day) && datum.extra_cost_weaker_company_30_day !== ''"
-              },
-              {
-                "calculate": "toNumber(datum.extra_cost_weaker_company_30_day)*(1)",
-                "as": "v"
-              }
-            ],
-            "mark": {
-              "type": "line",
-              "strokeWidth": 1.6,
-              "color": "#111827"
-            },
-            "encoding": {
-              "x": {
-                "field": "d",
-                "type": "temporal",
-                "axis": {
-                  "title": "",
-                  "format": "%Y",
-                  "tickCount": 6,
-                  "grid": false
-                }
-              },
-              "y": {
-                "field": "v",
-                "type": "quantitative",
-                "axis": {
-                  "title": "Percentage points",
-                  "tickCount": 6,
-                  "format": "d"
-                },
-                "scale": {
-                  "zero": true,
-                  "nice": true
-                }
-              },
-              "tooltip": [
-                {
-                  "field": "d",
-                  "type": "temporal",
-                  "title": "Day",
-                  "format": "%-d %B %Y"
-                },
-                {
-                  "field": "v",
-                  "type": "quantitative",
-                  "title": "Extra cost for weaker companies, percentage points",
-                  "format": ".2f"
-                }
-              ]
-            }
-          },
-          {
-            "transform": [
-              {
-                "filter": "datum.day == '2008-12-30'"
-              },
-              {
-                "calculate": "toNumber(datum.extra_cost_weaker_company_30_day)*(1)",
-                "as": "v"
-              },
-              {
-                "calculate": "'December 2008: 6.2'",
-                "as": "lab"
-              }
-            ],
-            "mark": {
-              "type": "text",
-              "fontSize": 13,
-              "fontWeight": 600,
-              "color": "#111827",
-              "align": "left",
-              "dx": 10,
-              "dy": 4
-            },
-            "encoding": {
-              "x": {
-                "field": "d",
-                "type": "temporal",
-                "axis": {
-                  "title": "",
-                  "format": "%Y",
-                  "tickCount": 6,
-                  "grid": false
-                }
-              },
-              "y": {
-                "field": "v",
-                "type": "quantitative",
-                "axis": {
-                  "title": "Percentage points",
-                  "tickCount": 6,
-                  "format": "d"
-                },
-                "scale": {
-                  "zero": true,
-                  "nice": true
-                }
-              },
-              "text": {
-                "field": "lab",
-                "type": "nominal"
-              }
-            }
-          },
-          {
-            "transform": [
-              {
-                "filter": "datum.day == '2020-03-16'"
-              },
-              {
-                "calculate": "toNumber(datum.extra_cost_weaker_company_30_day)*(1)",
-                "as": "v"
-              },
-              {
-                "calculate": "'March 2020: 2.3'",
-                "as": "lab"
-              }
-            ],
-            "mark": {
-              "type": "text",
-              "fontSize": 13,
-              "fontWeight": 600,
-              "color": "#111827",
-              "align": "center",
-              "dx": 0,
-              "dy": -12
-            },
-            "encoding": {
-              "x": {
-                "field": "d",
-                "type": "temporal",
-                "axis": {
-                  "title": "",
-                  "format": "%Y",
-                  "tickCount": 6,
-                  "grid": false
-                }
-              },
-              "y": {
-                "field": "v",
-                "type": "quantitative",
-                "axis": {
-                  "title": "Percentage points",
-                  "tickCount": 6,
-                  "format": "d"
                 },
                 "scale": {
                   "zero": true,
