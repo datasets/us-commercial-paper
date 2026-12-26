@@ -224,7 +224,7 @@
     {
       "name": "crisis-cost",
       "title": "When credit froze in late 2008, weaker companies paid up to 6 points more than strong ones to borrow for a month",
-      "description": "Extra interest that companies rated A2/P2 paid over those rated AA on 30-day commercial paper, percentage points, January 2005 to 22 December 2026. The one dip below zero, on 3 May 2021, comes from a single odd rate.",
+      "description": "Extra interest that companies rated A2/P2 paid over those rated AA on 30-day commercial paper, percentage points, since January 2005. The one dip below zero, on 3 May 2021, comes from a single odd rate.",
       "resources": [
         "rates"
       ],
@@ -422,7 +422,7 @@
     {
       "name": "amount",
       "title": "The market for commercial paper is still a third smaller than in July 2007",
-      "description": "Commercial paper owed by borrowers in the US market, trillion dollars, by week, January 2001 to 16 December 2026. Adjusted for the season, not for inflation.",
+      "description": "Commercial paper owed by borrowers in the US market, trillion dollars, by week, since January 2001. Adjusted for the season, not for inflation.",
       "resources": [
         "amounts"
       ],
