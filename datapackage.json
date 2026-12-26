@@ -1,0 +1,665 @@
+{
+  "name": "us-commercial-paper",
+  "title": "US Commercial Paper Rates and Amounts",
+  "description": "US companies and banks owe $1.5 trillion in commercial paper, loans of a few days to nine months. In November 2026 it was the most since April 2009. Daily rates by borrower since 1997 and weekly amounts since 2001.",
+  "keywords": [
+    "commercial paper",
+    "commercial paper rates",
+    "short-term interest rates",
+    "A2/P2 spread",
+    "asset-backed commercial paper",
+    "money market",
+    "credit crunch"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "Public domain (US government)",
+      "path": "https://www.federalreserve.gov/disclaimer.htm"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Federal Reserve Board: Commercial Paper Rates and Outstanding",
+      "path": "https://www.federalreserve.gov/releases/cp/"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "daily",
+    "maxLagDays": 12,
+    "workflow": ".github/workflows/update.yml",
+    "gate": {
+      "resources": {
+        "rates": {
+          "key": "date",
+          "dateField": "date",
+          "maxKeyLoss": 0
+        },
+        "amounts": {
+          "key": "week",
+          "dateField": "week",
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "amounts",
+      "path": "data/amounts.csv",
+      "title": "Commercial paper owed by week",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "week"
+        ],
+        "fields": [
+          {
+            "name": "week",
+            "type": "date",
+            "description": "Wednesday."
+          },
+          {
+            "name": "total",
+            "type": "number",
+            "description": "All commercial paper owed, billion US dollars, adjusted for the season."
+          },
+          {
+            "name": "companies",
+            "type": "number",
+            "description": "Owed by companies outside finance, billion US dollars, adjusted for the season."
+          },
+          {
+            "name": "banks_and_financial_firms",
+            "type": "number",
+            "description": "Owed by banks and other financial firms, billion US dollars, adjusted for the season."
+          },
+          {
+            "name": "asset_backed",
+            "type": "number",
+            "description": "Owed by vehicles that pledge loans or bills owed to them (asset-backed), billion US dollars, adjusted for the season."
+          },
+          {
+            "name": "other",
+            "type": "number",
+            "description": "Owed by others, billion US dollars, adjusted for the season. Close to zero."
+          }
+        ]
+      }
+    },
+    {
+      "name": "rates",
+      "path": "data/rates.csv",
+      "title": "Commercial paper rates by day",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "date"
+        ],
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Working day."
+          },
+          {
+            "name": "strong_company_1_day",
+            "type": "number",
+            "description": "Rate paid by companies with a top credit rating (AA) to borrow overnight, % a year. Blank when too few deals were made."
+          },
+          {
+            "name": "strong_company_7_day",
+            "type": "number",
+            "description": "Rate paid by companies with a top credit rating (AA) to borrow for 7 days, % a year. Blank when too few deals were made."
+          },
+          {
+            "name": "strong_company_30_day",
+            "type": "number",
+            "description": "Rate paid by companies with a top credit rating (AA) to borrow for 30 days, % a year. Blank when too few deals were made."
+          },
+          {
+            "name": "strong_company_60_day",
+            "type": "number",
+            "description": "Rate paid by companies with a top credit rating (AA) to borrow for 60 days, % a year. Blank when too few deals were made."
+          },
+          {
+            "name": "strong_company_90_day",
+            "type": "number",
+            "description": "Rate paid by companies with a top credit rating (AA) to borrow for 90 days, % a year. Blank when too few deals were made."
+          },
+          {
+            "name": "weaker_company_1_day",
+            "type": "number",
+            "description": "Rate paid by companies with a lower rating (A2/P2) to borrow overnight, % a year. Blank when too few deals were made."
+          },
+          {
+            "name": "weaker_company_7_day",
+            "type": "number",
+            "description": "Rate paid by companies with a lower rating (A2/P2) to borrow for 7 days, % a year. Blank when too few deals were made."
+          },
+          {
+            "name": "weaker_company_30_day",
+            "type": "number",
+            "description": "Rate paid by companies with a lower rating (A2/P2) to borrow for 30 days, % a year. Blank when too few deals were made."
+          },
+          {
+            "name": "weaker_company_60_day",
+            "type": "number",
+            "description": "Rate paid by companies with a lower rating (A2/P2) to borrow for 60 days, % a year. Blank when too few deals were made."
+          },
+          {
+            "name": "weaker_company_90_day",
+            "type": "number",
+            "description": "Rate paid by companies with a lower rating (A2/P2) to borrow for 90 days, % a year. Blank when too few deals were made."
+          },
+          {
+            "name": "strong_bank_1_day",
+            "type": "number",
+            "description": "Rate paid by banks and other financial firms with a top rating (AA) to borrow overnight, % a year. Blank when too few deals were made."
+          },
+          {
+            "name": "strong_bank_7_day",
+            "type": "number",
+            "description": "Rate paid by banks and other financial firms with a top rating (AA) to borrow for 7 days, % a year. Blank when too few deals were made."
+          },
+          {
+            "name": "strong_bank_30_day",
+            "type": "number",
+            "description": "Rate paid by banks and other financial firms with a top rating (AA) to borrow for 30 days, % a year. Blank when too few deals were made."
+          },
+          {
+            "name": "strong_bank_60_day",
+            "type": "number",
+            "description": "Rate paid by banks and other financial firms with a top rating (AA) to borrow for 60 days, % a year. Blank when too few deals were made."
+          },
+          {
+            "name": "strong_bank_90_day",
+            "type": "number",
+            "description": "Rate paid by banks and other financial firms with a top rating (AA) to borrow for 90 days, % a year. Blank when too few deals were made."
+          },
+          {
+            "name": "asset_backed_1_day",
+            "type": "number",
+            "description": "Rate paid by borrowers that pledge loans or bills owed to them (AA asset-backed) to borrow overnight, % a year. Blank when too few deals were made. From January 2001."
+          },
+          {
+            "name": "asset_backed_7_day",
+            "type": "number",
+            "description": "Rate paid by borrowers that pledge loans or bills owed to them (AA asset-backed) to borrow for 7 days, % a year. Blank when too few deals were made. From January 2001."
+          },
+          {
+            "name": "asset_backed_30_day",
+            "type": "number",
+            "description": "Rate paid by borrowers that pledge loans or bills owed to them (AA asset-backed) to borrow for 30 days, % a year. Blank when too few deals were made. From January 2001."
+          },
+          {
+            "name": "asset_backed_60_day",
+            "type": "number",
+            "description": "Rate paid by borrowers that pledge loans or bills owed to them (AA asset-backed) to borrow for 60 days, % a year. Blank when too few deals were made. From January 2001."
+          },
+          {
+            "name": "asset_backed_90_day",
+            "type": "number",
+            "description": "Rate paid by borrowers that pledge loans or bills owed to them (AA asset-backed) to borrow for 90 days, % a year. Blank when too few deals were made. From January 2001."
+          },
+          {
+            "name": "extra_cost_weaker_company_30_day",
+            "type": "number",
+            "description": "How much more weaker companies paid than strong ones to borrow for 30 days, percentage points. Our subtraction."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "amount",
+      "title": "US commercial paper reached $1.5 trillion in November 2026, the most since April 2009",
+      "description": "Commercial paper owed by companies, banks and other borrowers, trillion dollars, by week, January 2001 to 16 December 2026. Adjusted for the season, not for inflation.",
+      "resources": [
+        "amounts"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 330,
+        "transform": [
+          {
+            "calculate": "isDate(datum.week) ? datum.week : toDate(datum.week + 'T00:00:00Z')",
+            "as": "d"
+          },
+          {
+            "calculate": "utcFormat(datum.d, '%Y-%m-%d')",
+            "as": "day"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "day",
+                "as": "last"
+              }
+            ]
+          }
+        ],
+        "layer": [
+          {
+            "transform": [
+              {
+                "filter": "isValid(datum.total) && datum.total !== ''"
+              },
+              {
+                "calculate": "toNumber(datum.total)*(0.001)",
+                "as": "v"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.2,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Trillion dollars",
+                  "tickCount": 5,
+                  "format": "$.1f"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "d",
+                  "type": "temporal",
+                  "title": "Wednesday",
+                  "format": "%-d %B %Y"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Commercial paper owed, trillion dollars",
+                  "format": "$.2f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == '2007-07-25'"
+              },
+              {
+                "calculate": "toNumber(datum.total)*(0.001)",
+                "as": "v"
+              },
+              {
+                "calculate": "'July 2007: $2.2tn'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "center",
+              "dx": 0,
+              "dy": -10
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Trillion dollars",
+                  "tickCount": 5,
+                  "format": "$.1f"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == '2016-10-26'"
+              },
+              {
+                "calculate": "toNumber(datum.total)*(0.001)",
+                "as": "v"
+              },
+              {
+                "calculate": "'October 2016: $0.9tn'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "center",
+              "dx": 0,
+              "dy": 20
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Trillion dollars",
+                  "tickCount": 5,
+                  "format": "$.1f"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == datum.last"
+              },
+              {
+                "calculate": "toNumber(datum.total)*(0.001)",
+                "as": "v"
+              },
+              {
+                "calculate": "'$' + format(datum.v,'.1f') + 'tn'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "left",
+              "dx": 5
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Trillion dollars",
+                  "tickCount": 5,
+                  "format": "$.1f"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "crisis-cost",
+      "title": "When credit froze in 2008, weaker companies paid 6 points more than strong ones to borrow for a month",
+      "description": "Extra interest that companies rated A2/P2 paid over those rated AA on 30-day commercial paper, percentage points, January 2005 to 22 December 2026.",
+      "resources": [
+        "rates"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 330,
+        "transform": [
+          {
+            "calculate": "isDate(datum.date) ? datum.date : toDate(datum.date + 'T00:00:00Z')",
+            "as": "d"
+          },
+          {
+            "calculate": "utcFormat(datum.d, '%Y-%m-%d')",
+            "as": "day"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "day",
+                "as": "last"
+              }
+            ]
+          },
+          {
+            "filter": "datum.day >= '2005-01-01'"
+          }
+        ],
+        "layer": [
+          {
+            "transform": [
+              {
+                "filter": "isValid(datum.extra_cost_weaker_company_30_day) && datum.extra_cost_weaker_company_30_day !== ''"
+              },
+              {
+                "calculate": "toNumber(datum.extra_cost_weaker_company_30_day)*(1)",
+                "as": "v"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 1.6,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Percentage points",
+                  "tickCount": 6,
+                  "format": "d"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "d",
+                  "type": "temporal",
+                  "title": "Day",
+                  "format": "%-d %B %Y"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Extra cost for weaker companies, percentage points",
+                  "format": ".2f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == '2008-12-30'"
+              },
+              {
+                "calculate": "toNumber(datum.extra_cost_weaker_company_30_day)*(1)",
+                "as": "v"
+              },
+              {
+                "calculate": "'December 2008: 6.2'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "left",
+              "dx": 10,
+              "dy": 4
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Percentage points",
+                  "tickCount": 6,
+                  "format": "d"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == '2020-03-16'"
+              },
+              {
+                "calculate": "toNumber(datum.extra_cost_weaker_company_30_day)*(1)",
+                "as": "v"
+              },
+              {
+                "calculate": "'March 2020: 2.3'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "center",
+              "dx": 0,
+              "dy": -12
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Percentage points",
+                  "tickCount": 6,
+                  "format": "d"
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
